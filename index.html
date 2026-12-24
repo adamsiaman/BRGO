@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رابطة نحو المستقبل — يلا نعمر حلتنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-card: #0e131d;
+      --bg-elev: #141c2b;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --border: rgba(255, 255, 255, 0.11);
+      --lime: #a3e635;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --yellow: #facc15;
+      --red: #f43f5e;
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    body[data-theme="ocean"] {
+      --bg: #050c17;
+      --bg-card: #0a1628;
+      --bg-elev: #10223d;
+      --lime: #22d3ee;
+      --blue: #60a5fa;
+      --purple: #818cf8;
+      --yellow: #fde047;
+    }
+
+    body[data-theme="royal"] {
+      --bg: #0b0714;
+      --bg-card: #150d26;
+      --bg-elev: #20143b;
+      --lime: #c084fc;
+      --blue: #38bdf8;
+      --purple: #f472b6;
+      --yellow: #fbbf24;
+    }
+
+    body[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-elev: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --lime: #65a30d;
+      --blue: #0284c7;
+      --purple: #7c3aed;
+      --yellow: #ca8a04;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(163, 230, 53, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container { width: min(1220px, 94vw); margin: 0 auto; }
+
+    /* Top Auth Banner */
+    .auth-bar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      padding: 8px 0;
+    }
+    .auth-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .role-visitor { color: var(--yellow); }
+    .role-member { color: var(--blue); }
+    .role-admin { color: var(--lime); }
+
+    /* Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: grid; place-items: center; font-weight: 900; font-size: 1.15rem;
+      color: #07090e;
+      background: linear-gradient(135deg, var(--lime), var(--blue), var(--purple), var(--yellow));
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.35);
+    }
+    .brand-title { font-weight: 900; font-size: 1.08rem; }
+    .brand-sub {
+      font-size: 0.82rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--lime), var(--yellow), var(--blue), var(--purple));
+      background-size: 240% 240%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradientFlow 5s ease infinite;
+    }
+
+    nav.desktop-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 7px 12px; border-radius: 12px; cursor: pointer;
+      font-family: inherit; font-weight: 700; font-size: 0.86rem; transition: 0.2s;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--bg-elev); }
+    .nav-btn.active {
+      color: #07090e;
+      background: linear-gradient(135deg, var(--lime), var(--yellow));
+      box-shadow: 0 4px 16px rgba(163, 230, 53, 0.28);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-dots { display: flex; gap: 5px; align-items: center; }
+    .theme-dot {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45);
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .menu-toggle {
+      display: none; background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; cursor: pointer;
+    }
+
+    /* Ticker */
+    .ticker {
+      margin: 14px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex; align-items: center; gap: 12px; overflow: hidden;
+    }
+    .ticker-badge {
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      color: #fff; font-weight: 800; font-size: 0.78rem;
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
+    .ticker-text {
+      display: inline-block; padding-right: 100%;
+      animation: tickerMove 22s linear infinite; font-weight: 600; font-size: 0.9rem;
+    }
+
+    /* Sections */
+    main { padding: 22px 0 56px; }
+    section.page { display: none; animation: fadeIn 0.28s ease; }
+    section.page.active { display: block; }
+
+    .hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--bg-card) 85%, var(--purple) 15%), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); font-weight: 900; margin-bottom: 8px; }
+    .hero-slogan {
+      display: inline-block; font-size: clamp(1.15rem, 2.4vw, 1.65rem); font-weight: 900;
+      background: linear-gradient(90deg, var(--lime), var(--blue), var(--yellow), var(--purple), var(--lime));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradientFlow 4.5s ease infinite, floatY 3s ease-in-out infinite;
+      margin-bottom: 12px;
+    }
+    .hero p { color: var(--muted); max-width: 72ch; margin-bottom: 20px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; }
+    .stat-num { font-size: 1.7rem; font-weight: 900; color: var(--lime); }
+    .stat-lbl { color: var(--muted); font-size: 0.85rem; }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .section-title { font-size: 1.45rem; font-weight: 900; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+      padding: 9px 15px; border-radius: 12px; font-family: inherit; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; transition: 0.2s; text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--blue); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lime), var(--blue));
+      color: #07090e; border: none;
+    }
+    .btn-warn { background: linear-gradient(135deg, var(--yellow), #f97316); color: #07090e; border: none; }
+    .btn-danger { background: color-mix(in srgb, var(--red) 18%, var(--bg-elev)); color: #fecdd3; border-color: rgba(244,63,94,0.45); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 9px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--muted); font-family: inherit; font-weight: 700;
+      font-size: 0.84rem; cursor: pointer;
+    }
+    .chip.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+      font-family: inherit; font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+    /* Progress */
+    .progress { height: 10px; border-radius: 999px; background: var(--bg-elev); overflow: hidden; margin: 10px 0; }
+    .progress > div {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--lime), var(--blue), var(--yellow));
+      transition: width 0.35s ease;
+    }
+
+    /* Bank Card */
+    .bank-box {
+      border: 1px dashed var(--lime);
+      background: linear-gradient(135deg, rgba(163, 230, 53, 0.08), rgba(56, 189, 248, 0.08));
+      border-radius: 16px; padding: 16px;
+    }
+    .bank-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .bank-row:last-child { border-bottom: none; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-elev); color: var(--yellow); font-weight: 800; white-space: nowrap; }
+    tr:hover td { background: color-mix(in srgb, var(--bg-elev) 55%, transparent); }
+
+    /* Chat */
+    .chat-box {
+      height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 14px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .msg {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 13px;
+    }
+    .msg.pinned { border-color: var(--yellow); }
+    .msg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .msg-author { font-weight: 800; color: var(--blue); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(500px, 100%); background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed; bottom: 20px; left: 20px; z-index: 150;
+      display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+    }
+    .toast {
+      background: var(--bg-elev); color: var(--text); border: 1px solid var(--lime);
+      border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem;
+      box-shadow: var(--shadow); animation: fadeIn 0.2s ease;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 26px 0;
+      text-align: center;
+    }
+    .dev-sig {
+      display: inline-block; font-size: 1.25rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--lime), var(--blue), var(--purple), var(--yellow), var(--lime));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradientFlow 4s ease infinite, pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(163, 230, 53, 0.35)); }
+      50% { filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.65)); }
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      nav.desktop-nav { display: none; }
+      nav.desktop-nav.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; right: 0; left: 0; background: var(--bg-card);
+        border-bottom: 1px solid var(--border); padding: 12px 4vw;
+      }
+      .menu-toggle { display: inline-flex; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="five">
+  <!-- Auth Bar -->
+  <div class="auth-bar">
+    <div class="container">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span>الصلاحية الحالية:</span>
+        <span id="roleBadge" class="role-pill role-visitor">زائر (قراءة فقط)</span>
+        <span id="userLabel" style="color:var(--muted);"></span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-sm btn-primary" onclick="openAuthModal()">تسجيل الدخول / الصلاحيات</button>
+        <button class="btn btn-sm" id="logoutBtn" style="display:none;" onclick="logoutUser()">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" onclick="switchTab('home'); return false;">
+        <div class="brand-logo">ن</div>
+        <div>
+          <div class="brand-title">رابطة نحو المستقبل</div>
+          <div class="brand-sub">يلا نعمر حلتنا</div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" id="mainNav">
+        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+        <button class="nav-btn" data-tab="events" onclick="switchTab('events')">الإعلانات والمناسبات</button>
+        <button class="nav-btn" data-tab="services" onclick="switchTab('services')">خدمات القرية</button>
+        <button class="nav-btn" data-tab="emergency" onclick="switchTab('emergency')">تبرعات الطوارئ</button>
+        <button class="nav-btn" data-tab="english" onclick="switchTab('english')">نادي الإنجليزية</button>
+        <button class="nav-btn" data-tab="members" onclick="switchTab('members')">الدافع والأعضاء</button>
+        <button class="nav-btn" data-tab="chat" onclick="switchTab('chat')">التواصل والدردشة</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-dots" title="تبديل الألوان">
+          <button class="theme-dot" style="background:linear-gradient(135deg,#a3e635,#38bdf8,#a855f7,#facc15)" onclick="setTheme('five')" aria-label="ثيم خماسي"></button>
+          <button class="theme-dot" style="background:#22d3ee" onclick="setTheme('ocean')" aria-label="ثيم محيطي"></button>
+          <button class="theme-dot" style="background:#c084fc" onclick="setTheme('royal')" aria-label="ثيم ملكي"></button>
+          <button class="theme-dot" style="background:#f8fafc" onclick="setTheme('light')" aria-label="ثيم نهاري"></button>
+        </div>
+        <button class="menu-toggle" onclick="toggleMobileNav()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ticker -->
+  <div class="container">
+    <div class="ticker">
+      <span class="ticker-badge">تنبيهات الرابطة</span>
+      <div class="ticker-track">
+        <div class="ticker-text" id="tickerText">
+          يلا نعمر حلتنا — فتح باب الاشتراك في نادي محادثة اللغة الإنجليزية عبر بنكك • حملة الطوارئ مستمرة • الدفع الموحد: ادم سليمان عبدالله — بنكك 3127704 — السوق المركزي • إدخال البيانات متاح للأعضاء والمدير فقط.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="tab-home" class="page active">
+      <div class="hero">
+        <h1>رابطة نحو المستقبل</h1>
+        <div class="hero-slogan">يلا نعمر حلتنا</div>
+        <p>منصة مجتمعية متكاملة لتنظيم الإعلانات والمناسبات، متابعة خدمات القرية، دعم حالات الطوارئ، تطوير مهارات اللغة الإنجليزية، إدارة سجل الأعضاء والمدفوعات، والتواصل المباشر.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="switchTab('emergency')">تبرع لحالات الطوارئ</button>
+          <button class="btn btn-warn" onclick="switchTab('english')">نادي محادثة اللغة الإنجليزية</button>
+          <button class="btn" onclick="switchTab('members')">قائمة الدافع والأعضاء</button>
+          <button class="btn" onclick="switchTab('chat')">غرفة التواصل والدردشة</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:18px;">
+        <div class="card"><div class="stat-num" id="statEvents">0</div><div class="stat-lbl">إعلان ومناسبة</div></div>
+        <div class="card"><div class="stat-num" id="statDonations">0</div><div class="stat-lbl">إجمالي التبرعات (ج.س)</div></div>
+        <div class="card"><div class="stat-num" id="statEnglish">0</div><div class="stat-lbl">مشترك في نادي الإنجليزية</div></div>
+        <div class="card"><div class="stat-num" id="statMembers">0</div><div class="stat-lbl">عضو في سجل الدفع</div></div>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card">
+          <h3>📣 الإعلانات والمناسبات</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">متابعة الأفراح والاجتماعات والنفير وتأكيد الحضور.</p>
+          <button class="btn btn-sm" onclick="switchTab('events')">فتح القسم</button>
+        </div>
+        <div class="card">
+          <h3>🛠️ خدمات القرية</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">دليل المرافق الأساسية وتقديم البلاغات والطلبات.</p>
+          <button class="btn btn-sm" onclick="switchTab('services')">فتح القسم</button>
+        </div>
+        <div class="card">
+          <h3>💬 التواصل والدردشة</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">قنوات نقاش مباشرة ومراسلة رسمية لإدارة الرابطة.</p>
+          <button class="btn btn-sm" onclick="switchTab('chat')">فتح القسم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="tab-events" class="page">
+      <div class="section-head">
+        <h2 class="section-title">الإعلانات والمناسبات</h2>
+        <div class="filters" id="eventFilters">
+          <button class="chip active" data-cat="الكل" onclick="setEventFilter('الكل')">الكل</button>
+          <button class="chip" data-cat="اجتماع" onclick="setEventFilter('اجتماع')">اجتماع</button>
+          <button class="chip" data-cat="نفير" onclick="setEventFilter('نفير')">نفير</button>
+          <button class="chip" data-cat="أفراح" onclick="setEventFilter('أفراح')">أفراح</button>
+          <button class="chip" data-cat="عزاء" onclick="setEventFilter('عزاء')">عزاء</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3>إضافة إعلان أو مناسبة (أعضاء / مدير)</h3>
+        <form id="eventForm" class="form-grid" onsubmit="addEvent(event)">
+          <div><label>العنوان</label><input id="evTitle" required placeholder="مثال: نفير نظافة الميدان" /></div>
+          <div>
+            <label>التصنيف</label>
+            <select id="evCat">
+              <option>اجتماع</option><option>نفير</option><option>أفراح</option><option>عزاء</option>
+            </select>
+          </div>
+          <div><label>التاريخ</label><input id="evDate" type="date" required /></div>
+          <div><label>المكان</label><input id="evPlace" required placeholder="ساحة الرابطة" /></div>
+          <div style="grid-column:1/-1;"><label>التفاصيل</label><textarea id="evDesc" rows="2" required placeholder="اكتب تفاصيل المناسبة..."></textarea></div>
+          <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">نشر الإعلان</button></div>
+        </form>
+      </div>
+
+      <div id="eventsList" class="grid-2"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="tab-services" class="page">
+      <div class="section-head"><h2 class="section-title">خدمات القرية والبلاغات</h2></div>
+      <div class="grid-3" id="servicesGrid" style="margin-bottom:18px;"></div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3>تقديم بلاغ أو طلب خدمة (أعضاء / مدير)</h3>
+        <form id="ticketForm" class="form-grid" onsubmit="addTicket(event)">
+          <div><label>نوع الخدمة</label><select id="tkType"><option>المياه</option><option>الكهرباء</option><option>الصحة</option><option>الطرق والنظافة</option></select></div>
+          <div><label>مقدم البلاغ</label><input id="tkAuthor" required placeholder="الاسم الثلاثي" /></div>
+          <div style="grid-column:1/-1;"><label>وصف البلاغ</label><textarea id="tkDesc" rows="2" required placeholder="اشرح المشكلة أو الطلب بدقة..."></textarea></div>
+          <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">إرسال البلاغ</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>سجل البلاغات</h3>
+        <div id="ticketsList" style="display:grid; gap:10px; margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section id="tab-emergency" class="page">
+      <div class="section-head"><h2 class="section-title">التبرعات لحالات الطوارئ</h2></div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div id="campaignsList" style="display:grid; gap:14px;"></div>
+
+        <div class="card">
+          <h3>بيانات الدفع الموحدة (بنكك)</h3>
+          <div class="bank-box" style="margin-bottom:14px;">
+            <div class="bank-row"><span>الاسم</span><strong>ادم سليمان عبدالله</strong></div>
+            <div class="bank-row"><span>البنك</span><strong>بنكك (Bankak)</strong></div>
+            <div class="bank-row"><span>رقم الحساب</span><strong id="bankAccText">3127704</strong></div>
+            <div class="bank-row"><span>الفرع</span><strong>السوق المركزي</strong></div>
+            <button class="btn btn-sm btn-primary" style="margin-top:10px;" onclick="copyText('3127704', 'تم نسخ رقم الحساب 3127704')">نسخ رقم الحساب</button>
+          </div>
+
+          <h3>تسجيل تبرع جديد (أعضاء / مدير)</h3>
+          <form id="donationForm" class="form-grid" onsubmit="addDonation(event)">
+            <div><label>اسم المتبرع</label><input id="donName" required placeholder="مثال: محمد أحمد" /></div>
+            <div><label>المبلغ (ج.س)</label><input id="donAmount" type="number" min="1" step="any" required placeholder="5000" /></div>
+            <div>
+              <label>الحملة</label>
+              <select id="donCampaign"></select>
+            </div>
+            <div>
+              <label>طريقة الدفع</label>
+              <select id="donMethod">
+                <option>بنكك</option><option>فوري</option><option>كاش</option><option>تحويل رقمي</option>
+              </select>
+            </div>
+            <div style="grid-column:1/-1;"><button class="btn btn-warn" type="submit">تأكيد تسجيل التبرع</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>سجل التبرعات الأخيرة</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>المتبرع</th><th>الحملة</th><th>المبلغ</th><th>الطريقة</th><th>التاريخ</th></tr></thead>
+            <tbody id="donationsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGLISH CLUB -->
+    <section id="tab-english" class="page">
+      <div class="section-head"><h2 class="section-title">نادي محادثة اللغة الإنجليزية</h2></div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3>طريقة الاشتراك والمستويات</h3>
+          <p style="color:var(--muted); margin-bottom:12px;">جلسات محادثة أسبوعية تفاعلية لتعزيز الطلاقة والثقة بالنفس.</p>
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="card" style="padding:12px; background:var(--bg-elev);"><strong>مبتدئ (A1-A2)</strong><div style="color:var(--lime); font-weight:800;">2,000 ج.س</div></div>
+            <div class="card" style="padding:12px; background:var(--bg-elev);"><strong>متوسط (B1)</strong><div style="color:var(--blue); font-weight:800;">3,000 ج.س</div></div>
+            <div class="card" style="padding:12px; background:var(--bg-elev);"><strong>متقدم (B2+)</strong><div style="color:var(--yellow); font-weight:800;">4,000 ج.س</div></div>
+          </div>
+          <div class="bank-box">
+            <div class="bank-row"><span>الاسم</span><strong>ادم سليمان عبدالله</strong></div>
+            <div class="bank-row"><span>البنك</span><strong>بنكك</strong></div>
+            <div class="bank-row"><span>رقم الحساب</span><strong>3127704</strong></div>
+            <div class="bank-row"><span>الفرع</span><strong>السوق المركزي</strong></div>
+            <button class="btn btn-sm btn-primary" style="margin-top:10px;" onclick="copyText('3127704', 'تم نسخ حساب بنكك 3127704')">نسخ رقم الحساب</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>نموذج الاشتراك في النادي (أعضاء / مدير)</h3>
+          <form id="englishForm" class="form-grid" onsubmit="addEnglishSub(event)">
+            <div><label>الاسم الكامل</label><input id="enName" required placeholder="الاسم" /></div>
+            <div><label>رقم الهاتف / واتساب</label><input id="enPhone" required placeholder="09xxxxxxxx" /></div>
+            <div>
+              <label>المستوى</label>
+              <select id="enLevel" onchange="updateEnglishFee()">
+                <option value="مبتدئ|2000">مبتدئ (2,000 ج.س)</option>
+                <option value="متوسط|3000">متوسط (3,000 ج.س)</option>
+                <option value="متقدم|4000">متقدم (4,000 ج.س)</option>
+              </select>
+            </div>
+            <div><label>مرجع إيصال بنكك</label><input id="enRef" required placeholder="رقم العملية" /></div>
+            <div style="grid-column:1/-1;">
+              <div style="margin-bottom:10px; color:var(--yellow); font-weight:800;">الرسوم المستحقة: <span id="enFeeText">2,000</span> ج.س</div>
+              <button class="btn btn-primary" type="submit">تأكيد الاشتراك</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>المشتركون في نادي المحادثة</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>الاسم</th><th>المستوى</th><th>الرسوم</th><th>المرجع</th><th>التاريخ</th></tr></thead>
+            <tbody id="englishBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERS LEDGER -->
+    <section id="tab-members" class="page">
+      <div class="section-head">
+        <h2 class="section-title">الدافع والأعضاء المشتركون (قائمة مرتبة)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="copyMembersList()">نسخ القائمة (واتساب)</button>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="card"><div class="stat-num" id="memCount">0</div><div class="stat-lbl">عدد الأعضاء المسجلين</div></div>
+        <div class="card"><div class="stat-num" id="memTotal">0</div><div class="stat-lbl">إجمالي المبالغ (ج.س)</div></div>
+        <div class="card"><div class="stat-num" id="memAvg">0</div><div class="stat-lbl">متوسط الدفع (ج.س)</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3>إضافة دفعة / عضو (أعضاء / مدير)</h3>
+        <form id="memberForm" class="form-grid" onsubmit="addMemberPayment(event)">
+          <div><label>الاسم</label><input id="memName" required placeholder="اسم العضو" /></div>
+          <div><label>المبلغ (ج.س)</label><input id="memAmount" type="number" min="1" step="any" required placeholder="10000" /></div>
+          <div><label>النوع</label><select id="memType"><option>اشتراك شهري</option><option>تبرع طوارئ</option><option>نادي الإنجليزية</option></select></div>
+          <div><label>طريقة الدفع</label><select id="memMethod"><option>بنكك</option><option>كاش</option><option>فوري</option></select></div>
+          <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">إضافة للقائمة</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-bottom:12px;">
+          <input id="memSearch" placeholder="ابحث بالاسم..." oninput="renderMembers()" style="max-width:260px;" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="chip active" id="sortDesc" onclick="setMemberSort('desc')">الأعلى مبلغاً</button>
+            <button class="chip" id="sortAsc" onclick="setMemberSort('asc')">الأقل مبلغاً</button>
+            <button class="chip" id="sortName" onclick="setMemberSort('name')">الاسم أبجدياً</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>الاسم</th><th>المبلغ</th><th>النوع</th><th>الطريقة</th><th>التاريخ</th><th>إجراء</th></tr></thead>
+            <tbody id="membersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="tab-chat" class="page">
+      <div class="section-head"><h2 class="section-title">التواصل والدردشة</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="filters" id="chatChannels">
+            <button class="chip active" data-ch="عام" onclick="setChannel('عام')">عام</button>
+            <button class="chip" data-ch="الخدمات" onclick="setChannel('الخدمات')">الخدمات</button>
+            <button class="chip" data-ch="الطوارئ" onclick="setChannel('الطوارئ')">الطوارئ</button>
+            <button class="chip" data-ch="الإنجليزية" onclick="setChannel('الإنجليزية')">الإنجليزية</button>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <form onsubmit="sendChat(event)" style="display:flex; gap:8px;">
+            <input id="chatInput" required placeholder="اكتب رسالة للمجتمع (أعضاء / مدير)..." />
+            <button class="btn btn-primary" type="submit">إرسال</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>مراسلة رسمية لإدارة الرابطة</h3>
+          <form id="contactForm" class="form-grid" onsubmit="sendContactMsg(event)" style="margin-top:10px;">
+            <div><label>الاسم</label><input id="ctName" required placeholder="اسمك" /></div>
+            <div><label>الموضوع</label><input id="ctSubject" required placeholder="موضوع الرسالة" /></div>
+            <div style="grid-column:1/-1;"><label>الرسالة</label><textarea id="ctBody" rows="4" required placeholder="اكتب رسالتك للإدارة..."></textarea></div>
+            <div style="grid-column:1/-1;"><button class="btn btn-warn" type="submit">إرسال للإدارة</button></div>
+          </form>
+          <div id="contactList" style="display:grid; gap:8px; margin-top:16px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="dev-sig">المبرمج آدم سليمان</div>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:6px;">
+        رابطة نحو المستقبل — يلا نعمر حلتنا • بنكك: ادم سليمان عبدالله (3127704 — السوق المركزي)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>تسجيل الدخول وإدارة الصلاحيات</h3>
+        <button class="btn btn-sm" onclick="closeAuthModal()">✕</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
+        الزائر يقرأ فقط. إدخال البيانات متاح للأعضاء (الرمز الافتراضي: <code>2026</code>) والمدير (الرمز الافتراضي: <code>admin123</code>).
+      </p>
+      <form onsubmit="loginUser(event)" class="form-grid">
+        <div>
+          <label>الدور</label>
+          <select id="loginRole">
+            <option value="member">عضو مسجل</option>
+            <option value="admin">مدير النظام</option>
+          </select>
+        </div>
+        <div><label>الاسم</label><input id="loginName" required placeholder="اسمك" /></div>
+        <div style="grid-column:1/-1;"><label>رمز الدخول</label><input id="loginCode" type="password" required placeholder="أدخل الرمز" /></div>
+        <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">دخول</button></div>
+      </form>
+
+      <div id="adminCodesBox" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <h4 style="margin-bottom:8px; color:var(--lime);">إعدادات رموز الدخول (المدير فقط)</h4>
+        <div class="form-grid">
+          <div><label>رمز الأعضاء</label><input id="cfgMemberCode" /></div>
+          <div><label>رمز المدير</label><input id="cfgAdminCode" /></div>
+          <div style="grid-column:1/-1;"><button class="btn btn-sm btn-warn" onclick="saveCodes()">حفظ الرموز</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const SafeStorage = (() => {
+      const mem = {};
+      function get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return mem[key] !== undefined ? mem[key] : fallback;
+        }
+      }
+      function set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); }
+        catch { mem[key] = value; }
+      }
+      return { get, set };
+    })();
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      if (!wrap) return;
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(msg); } catch { showToast("تعذر النسخ"); }
+      ta.remove();
+    }
+
+    const DEFAULT_STATE = {
+      theme: "five",
+      auth: { role: "visitor", name: "" },
+      codes: { member: "2026", admin: "admin123" },
+      eventFilter: "الكل",
+      memberSort: "desc",
+      chatChannel: "عام",
+      events: [
+        { id: "e1", title: "اجتماع الرابطة الدوري", cat: "اجتماع", date: "2026-12-28", place: "ديوان الحلة", desc: "مناقشة خطة الخدمات وصيانة المرافق." },
+        { id: "e2", title: "نفير تعمير الميدان", cat: "نفير", date: "2026-12-30", place: "الميدان الرئيسي", desc: "دعوة عامة لجميع الشباب والأهالي." }
+      ],
+      services: [
+        { name: "إدارة المياه", phone: "0912000001", note: "صيانة الشبكة والآبار" },
+        { name: "طوارئ الكهرباء", phone: "0912000002", note: "بلاغات الأعطال والإنارة" },
+        { name: "المركز الصحي", phone: "0912000003", note: "الإسعاف والمتابعة اليومية" }
+      ],
+      tickets: [
+        { id: "t1", type: "المياه", author: "آدم سليمان", desc: "تنظيف خزان الحي الشرقي.", date: "2026-12-20" }
+      ],
+      campaigns: [
+        { id: "c1", title: "صندوق الطوارئ الصحية", goal: 250000, raised: 145000 },
+        { id: "c2", title: "إغاثة الأسر المتضررة", goal: 400000, raised: 210000 }
+      ],
+      donations: [
+        { id: "d1", name: "ادم سليمان عبدالله", amount: 50000, campaignId: "c1", campaignTitle: "صندوق الطوارئ الصحية", method: "بنكك", date: "2026-12-21" }
+      ],
+      englishSubs: [
+        { id: "en1", name: "سارة عثمان", level: "متوسط", fee: 3000, ref: "BNK-9012", date: "2026-12-22" }
+      ],
+      members: [
+        { id: "m1", name: "ادم سليمان عبدالله", amount: 50000, type: "تبرع طوارئ", method: "بنكك", date: "2026-12-21", sourceKey: "seed-1" },
+        { id: "m2", name: "عمر حسن", amount: 25000, type: "اشتراك شهري", method: "كاش", date: "2026-12-22", sourceKey: "seed-2" }
+      ],
+      messages: [
+        { id: "msg1", channel: "عام", author: "إدارة الرابطة", text: "مرحباً بكم في منصة رابطة نحو المستقبل — يلا نعمر حلتنا.", time: "الآن", pinned: true }
+      ],
+      contacts: []
+    };
+
+    let state = SafeStorage.get("nahwa_future_state_v1", DEFAULT_STATE);
+    function saveState() { SafeStorage.set("nahwa_future_state_v1", state); }
+
+    function canWrite(required = "member") {
+      const role = state.auth?.role || "visitor";
+      if (required === "admin") return role === "admin";
+      return role === "member" || role === "admin";
+    }
+
+    function requirePermission(required = "member") {
+      if (!canWrite(required)) {
+        showToast(required === "admin" ? "هذه الصلاحية للمدير فقط" : "يرجى تسجيل الدخول كعضو أو مدير أولاً");
+        openAuthModal();
+        return false;
+      }
+      return true;
+    }
+
+    function syncMemberLedger({ name, amount, type, method, date, sourceKey }) {
+      const cleanName = String(name || "").trim();
+      const num = Number(amount);
+      if (!cleanName || !Number.isFinite(num) || num <= 0) return;
+      const exists = state.members.some((m) => m.sourceKey && m.sourceKey === sourceKey);
+      if (exists) return;
+      state.members.push({
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name: cleanName,
+        amount: num,
+        type: type || "مساهمة",
+        method: method || "بنكك",
+        date: date || new Date().toISOString().slice(0, 10),
+        sourceKey
+      });
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      saveState();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll("section.page").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      const sec = document.getElementById("tab-" + tab);
+      if (sec) sec.classList.add("active");
+      const nav = document.getElementById("mainNav");
+      if (nav) nav.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("mainNav")?.classList.toggle("open");
+    }
+
+    function openAuthModal() {
+      const isAdmin = state.auth?.role === "admin";
+      document.getElementById("adminCodesBox").style.display = isAdmin ? "block" : "none";
+      document.getElementById("cfgMemberCode").value = state.codes.member;
+      document.getElementById("cfgAdminCode").value = state.codes.admin;
+      document.getElementById("authModal").classList.add("open");
+    }
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+    function loginUser(e) {
+      e.preventDefault();
+      const role = document.getElementById("loginRole").value;
+      const name = document.getElementById("loginName").value.trim();
+      const code = document.getElementById("loginCode").value.trim();
+      const expected = role === "admin" ? state.codes.admin : state.codes.member;
+      if (code !== expected) {
+        showToast("رمز الدخول غير صحيح");
+        return;
+      }
+      state.auth = { role, name };
+      saveState();
+      closeAuthModal();
+      renderAuth();
+      showToast("تم تسجيل الدخول بنجاح");
+    }
+    function logoutUser() {
+      state.auth = { role: "visitor", name: "" };
+      saveState();
+      renderAuth();
+      showToast("تم التحويل إلى وضع الزائر");
+    }
+    function saveCodes() {
+      if (!requirePermission("admin")) return;
+      const m = document.getElementById("cfgMemberCode").value.trim();
+      const a = document.getElementById("cfgAdminCode").value.trim();
+      if (!m || !a) return showToast("أدخل الرمزين");
+      state.codes = { member: m, admin: a };
+      saveState();
+      showToast("تم تحديث رموز الدخول");
+    }
+
+    function renderAuth() {
+      const role = state.auth?.role || "visitor";
+      const badge = document.getElementById("roleBadge");
+      const label = document.getElementById("userLabel");
+      const logoutBtn = document.getElementById("logoutBtn");
+      badge.className = "role-pill role-" + role;
+      if (role === "admin") {
+        badge.textContent = "مدير النظام";
+        label.textContent = state.auth.name ? "أهلاً " + state.auth.name : "";
+        logoutBtn.style.display = "inline-flex";
+      } else if (role === "member") {
+        badge.textContent = "عضو مسجل";
+        label.textContent = state.auth.name ? "أهلاً " + state.auth.name : "";
+        logoutBtn.style.display = "inline-flex";
+      } else {
+        badge.textContent = "زائر (قراءة فقط)";
+        label.textContent = "";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    function setEventFilter(cat) {
+      state.eventFilter = cat;
+      document.querySelectorAll("#eventFilters .chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === cat));
+      renderEvents();
+    }
+    function addEvent(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      const ev = {
+        id: "e_" + Date.now(),
+        title: document.getElementById("evTitle").value.trim(),
+        cat: document.getElementById("evCat").value,
+        date: document.getElementById("evDate").value,
+        place: document.getElementById("evPlace").value.trim(),
+        desc: document.getElementById("evDesc").value.trim()
+      };
+      state.events.unshift(ev);
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast("تم نشر الإعلان");
+    }
+    function deleteEvent(id) {
+      if (!requirePermission("admin")) return;
+      state.events = state.events.filter((x) => x.id !== id);
+      saveState();
+      renderAll();
+      showToast("تم حذف الإعلان");
+    }
+    function renderEvents() {
+      const list = state.events.filter((e) => state.eventFilter === "الكل" || e.cat === state.eventFilter);
+      document.getElementById("eventsList").innerHTML = list.map((e) => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span class="chip active">${escapeHtml(e.cat)}</span>
+            <span style="color:var(--muted); font-size:0.84rem;">${escapeHtml(e.date)} • ${escapeHtml(e.place)}</span>
+          </div>
+          <h3>${escapeHtml(e.title)}</h3>
+          <p style="color:var(--muted); font-size:0.92rem;">${escapeHtml(e.desc)}</p>
+          ${canWrite("admin") ? `<button class="btn btn-sm btn-danger" style="margin-top:10px;" onclick="deleteEvent('${escapeHtml(e.id)}')">حذف</button>` : ""}
+        </div>
+      `).join("") || `<div class="card">لا توجد إعلانات في هذا التصنيف.</div>`;
+    }
+
+    function addTicket(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      state.tickets.unshift({
+        id: "t_" + Date.now(),
+        type: document.getElementById("tkType").value,
+        author: document.getElementById("tkAuthor").value.trim(),
+        desc: document.getElementById("tkDesc").value.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      e.target.reset();
+      renderServices();
+      showToast("تم إرسال البلاغ");
+    }
+    function renderServices() {
+      document.getElementById("servicesGrid").innerHTML = state.services.map((s) => `
+        <div class="card">
+          <h3>${escapeHtml(s.name)}</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:8px;">${escapeHtml(s.note)}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${escapeHtml(s.phone)}</strong>
+            <button class="btn btn-sm" onclick="copyText('${escapeHtml(s.phone)}', 'تم نسخ الرقم')">نسخ</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("ticketsList").innerHTML = state.tickets.map((t) => `
+        <div class="msg">
+          <div class="msg-head"><span class="msg-author">${escapeHtml(t.type)} — ${escapeHtml(t.author)}</span><span>${escapeHtml(t.date)}</span></div>
+          <div>${escapeHtml(t.desc)}</div>
+        </div>
+      `).join("");
+    }
+
+    function addDonation(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      const name = document.getElementById("donName").value.trim();
+      const amount = Number(document.getElementById("donAmount").value);
+      const campaignId = document.getElementById("donCampaign").value;
+      const method = document.getElementById("donMethod").value;
+      if (!Number.isFinite(amount) || amount <= 0) return showToast("أدخل مبلغاً صحيحاً");
+      const camp = state.campaigns.find((c) => c.id === campaignId) || state.campaigns[0];
+      if (camp) camp.raised += amount;
+      const id = "d_" + Date.now();
+      const date = new Date().toISOString().slice(0, 10);
+      state.donations.unshift({
+        id, name, amount,
+        campaignId: camp ? camp.id : "",
+        campaignTitle: camp ? camp.title : "طوارئ",
+        method, date
+      });
+      syncMemberLedger({ name, amount, type: "تبرع طوارئ", method, date, sourceKey: "don:" + id });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast("تم تسجيل التبرع وإضافته لسجل الأعضاء");
+    }
+    function renderEmergency() {
+      document.getElementById("campaignsList").innerHTML = state.campaigns.map((c) => {
+        const pct = Math.min(100, Math.round((c.raised / Math.max(1, c.goal)) * 100));
+        return `
+          <div class="card">
+            <h3>${escapeHtml(c.title)}</h3>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--muted);">
+              <span>المجموع: ${Number(c.raised).toLocaleString()} ج.س</span>
+              <span>الهدف: ${Number(c.goal).toLocaleString()} ج.س (${pct}%)</span>
+            </div>
+            <div class="progress"><div style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("donCampaign").innerHTML = state.campaigns.map((c) =>
+        `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`
+      ).join("");
+
+      document.getElementById("donationsBody").innerHTML = state.donations.map((d) => `
+        <tr>
+          <td>${escapeHtml(d.name)}</td>
+          <td>${escapeHtml(d.campaignTitle)}</td>
+          <td>${Number(d.amount).toLocaleString()} ج.س</td>
+          <td>${escapeHtml(d.method)}</td>
+          <td>${escapeHtml(d.date)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function updateEnglishFee() {
+      const val = document.getElementById("enLevel").value;
+      const fee = Number(val.split("|")[1] || 0);
+      document.getElementById("enFeeText").textContent = fee.toLocaleString();
+    }
+    function addEnglishSub(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      const name = document.getElementById("enName").value.trim();
+      const [level, feeStr] = document.getElementById("enLevel").value.split("|");
+      const fee = Number(feeStr || 0);
+      const ref = document.getElementById("enRef").value.trim();
+      const id = "en_" + Date.now();
+      const date = new Date().toISOString().slice(0, 10);
+      state.englishSubs.unshift({ id, name, level, fee, ref, date });
+      syncMemberLedger({ name, amount: fee, type: "نادي الإنجليزية", method: "بنكك", date, sourceKey: "en:" + id });
+      saveState();
+      e.target.reset();
+      updateEnglishFee();
+      renderAll();
+      showToast("تم تأكيد الاشتراك في نادي الإنجليزية");
+    }
+    function renderEnglish() {
+      document.getElementById("englishBody").innerHTML = state.englishSubs.map((s) => `
+        <tr>
+          <td>${escapeHtml(s.name)}</td>
+          <td>${escapeHtml(s.level)}</td>
+          <td>${Number(s.fee).toLocaleString()} ج.س</td>
+          <td>${escapeHtml(s.ref)}</td>
+          <td>${escapeHtml(s.date)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function setMemberSort(mode) {
+      state.memberSort = mode;
+      ["desc", "asc", "name"].forEach((m) => {
+        document.getElementById("sort" + m[0].toUpperCase() + m.slice(1)).classList.toggle("active", m === mode);
+      });
+      renderMembers();
+    }
+    function addMemberPayment(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      const name = document.getElementById("memName").value.trim();
+      const amount = Number(document.getElementById("memAmount").value);
+      const type = document.getElementById("memType").value;
+      const method = document.getElementById("memMethod").value;
+      if (!Number.isFinite(amount) || amount <= 0) return showToast("أدخل مبلغاً صحيحاً");
+      const id = "m_" + Date.now();
+      state.members.push({
+        id, name, amount, type, method,
+        date: new Date().toISOString().slice(0, 10),
+        sourceKey: "mem:" + id
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast("تمت الإضافة إلى قائمة الأعضاء");
+    }
+    function deleteMember(id) {
+      if (!requirePermission("admin")) return;
+      state.members = state.members.filter((m) => m.id !== id);
+      saveState();
+      renderAll();
+      showToast("تم حذف السجل");
+    }
+    function renderMembers() {
+      const q = (document.getElementById("memSearch")?.value || "").trim().toLowerCase();
+      let list = state.members.filter((m) => m.name.toLowerCase().includes(q));
+      if (state.memberSort === "asc") list.sort((a, b) => a.amount - b.amount);
+      else if (state.memberSort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+      else list.sort((a, b) => b.amount - a.amount);
+
+      const total = state.members.reduce((acc, m) => acc + Number(m.amount || 0), 0);
+      const count = state.members.length;
+      document.getElementById("memCount").textContent = count.toLocaleString();
+      document.getElementById("memTotal").textContent = total.toLocaleString();
+      document.getElementById("memAvg").textContent = count ? Math.round(total / count).toLocaleString() : "0";
+
+      document.getElementById("membersBody").innerHTML = list.map((m, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(m.name)}</strong></td>
+          <td>${Number(m.amount).toLocaleString()} ج.س</td>
+          <td>${escapeHtml(m.type)}</td>
+          <td>${escapeHtml(m.method)}</td>
+          <td>${escapeHtml(m.date)}</td>
+          <td>${canWrite("admin") ? `<button class="btn btn-sm btn-danger" onclick="deleteMember('${escapeHtml(m.id)}')">حذف</button>` : `<span style="color:var(--muted);">—</span>`}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد بيانات مطابقة.</td></tr>`;
+    }
+    function copyMembersList() {
+      const sorted = [...state.members].sort((a, b) => b.amount - a.amount);
+      const lines = ["قائمة الدافع والأعضاء — رابطة نحو المستقبل:", ...sorted.map((m, i) => `${i + 1}. ${m.name} — ${Number(m.amount).toLocaleString()} ج.س`)];
+      copyText(lines.join("\n"), "تم نسخ قائمة الأعضاء للمشاركة");
+    }
+
+    function setChannel(ch) {
+      state.chatChannel = ch;
+      document.querySelectorAll("#chatChannels .chip").forEach((c) => c.classList.toggle("active", c.dataset.ch === ch));
+      renderChat();
+    }
+    function sendChat(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.messages.push({
+        id: "msg_" + Date.now(),
+        channel: state.chatChannel,
+        author: state.auth.name || (state.auth.role === "admin" ? "المدير" : "عضو"),
+        text,
+        time: new Date().toLocaleTimeString("ar-SD", { hour: "2-digit", minute: "2-digit" }),
+        pinned: false
+      });
+      saveState();
+      input.value = "";
+      renderChat();
+    }
+    function togglePin(id) {
+      if (!requirePermission("admin")) return;
+      const msg = state.messages.find((m) => m.id === id);
+      if (msg) msg.pinned = !msg.pinned;
+      saveState();
+      renderChat();
+    }
+    function sendContactMsg(e) {
+      e.preventDefault();
+      if (!requirePermission("member")) return;
+      state.contacts.unshift({
+        id: "ct_" + Date.now(),
+        name: document.getElementById("ctName").value.trim(),
+        subject: document.getElementById("ctSubject").value.trim(),
+        body: document.getElementById("ctBody").value.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      e.target.reset();
+      renderChat();
+      showToast("تم إرسال الرسالة للإدارة");
+    }
+    function renderChat() {
+      const box = document.getElementById("chatBox");
+      const msgs = state.messages.filter((m) => m.channel === state.chatChannel);
+      box.innerHTML = msgs.map((m) => `
+        <div class="msg ${m.pinned ? "pinned" : ""}">
+          <div class="msg-head">
+            <span class="msg-author">${m.pinned ? "📌 " : ""}${escapeHtml(m.author)}</span>
+            <span style="display:flex; gap:6px; align-items:center;">
+              <span>${escapeHtml(m.time)}</span>
+              ${canWrite("admin") ? `<button class="btn btn-sm" onclick="togglePin('${escapeHtml(m.id)}')">تثبيت</button>` : ""}
+            </span>
+          </div>
+          <div>${escapeHtml(m.text)}</div>
+        </div>
+      `).join("") || `<div style="color:var(--muted); text-align:center;">لا توجد رسائل في هذه القناة بعد.</div>`;
+
+      document.getElementById("contactList").innerHTML = state.contacts.map((c) => `
+        <div class="msg">
+          <div class="msg-head"><span class="msg-author">${escapeHtml(c.subject)} — ${escapeHtml(c.name)}</span><span>${escapeHtml(c.date)}</span></div>
+          <div>${escapeHtml(c.body)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderStats() {
+      const donTotal = state.donations.reduce((a, d) => a + Number(d.amount || 0), 0);
+      document.getElementById("statEvents").textContent = state.events.length.toLocaleString();
+      document.getElementById("statDonations").textContent = donTotal.toLocaleString();
+      document.getElementById("statEnglish").textContent = state.englishSubs.length.toLocaleString();
+      document.getElementById("statMembers").textContent = state.members.length.toLocaleString();
+    }
+
+    function renderAll() {
+      setTheme(state.theme || "five");
+      renderAuth();
+      renderStats();
+      renderEvents();
+      renderServices();
+      renderEmergency();
+      renderEnglish();
+      renderMembers();
+      renderChat();
+    }
+
+    window.addEventListener("error", () => showToast("حدث خطأ غير متوقع في العرض"));
+    window.addEventListener("unhandledrejection", () => showToast("تعذر إتمام العملية"));
+
+    renderAll();
+  </script>
+</body>
+</html>
